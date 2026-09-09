@@ -2,16 +2,16 @@ import type { ReactNode } from 'react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
-import { AuthContext } from './auth-context';
+import {
+  AuthContext,
+  type SignUpProfile,
+  type SignUpResult,
+} from './auth-context';
 
 interface AuthProviderProps {
   children: ReactNode;
 }
 
-/**
- * Owns the Supabase session and authentication actions for the application.
- * UI components access this state through the dedicated useAuth hook.
- */
 export function AuthProvider({ children }: AuthProviderProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
@@ -60,6 +60,42 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }, []);
 
+  const signUp = useCallback(
+    async (
+      email: string,
+      password: string,
+      profile: SignUpProfile,
+    ): Promise<SignUpResult> => {
+      setAuthError(null);
+
+      const firstName = profile.firstName.trim();
+      const lastName = profile.lastName.trim();
+      const displayName = [firstName, lastName].filter(Boolean).join(' ');
+
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: {
+            first_name: firstName,
+            last_name: lastName || null,
+            display_name: displayName || firstName || 'Member',
+          },
+        },
+      });
+
+      if (error) {
+        setAuthError(error.message);
+        throw error;
+      }
+
+      return {
+        needsEmailConfirmation: data.session === null,
+      };
+    },
+    [],
+  );
+
   const signOut = useCallback(async () => {
     setAuthError(null);
 
@@ -82,10 +118,19 @@ export function AuthProvider({ children }: AuthProviderProps) {
       loading,
       authError,
       signIn,
+      signUp,
       signOut,
       clearAuthError,
     }),
-    [authError, clearAuthError, loading, session, signIn, signOut],
+    [
+      authError,
+      clearAuthError,
+      loading,
+      session,
+      signIn,
+      signOut,
+      signUp,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
