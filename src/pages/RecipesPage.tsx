@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { useCouple } from '../hooks/useCouple';
-import { useRecipes } from '../hooks/useRecipes';
-import type { Recipe, RecipeValues } from '../types/recipe';
 import { AppIcon } from '../components/ui/AppIcon';
+import { useRecipes } from '../hooks/useRecipes';
+import { useSpace } from '../hooks/useSpace';
+import type { Recipe, RecipeValues } from '../types/recipe';
 import '../styles/recipes.css';
 
 const emptyValues: RecipeValues = {
@@ -18,39 +18,34 @@ function formatTriedDate(value: string): string {
   }).format(new Date(`${value}T12:00:00`));
 }
 
-/**
- * Route wrapper keeps every hook call stable while the couple workspace loads.
- */
 export default function RecipesPage() {
-  const { workspace } = useCouple();
+  const { workspace } = useSpace();
 
   if (!workspace) return null;
 
   return (
     <RecipesWorkspace
-      coupleId={workspace.couple.id}
+      spaceId={workspace.activeSpace.id}
       currentUserId={workspace.currentMember.user_id}
     />
   );
 }
 
 interface RecipesWorkspaceProps {
-  coupleId: string;
+  spaceId: string;
   currentUserId: string;
 }
 
-/** Shared recipe tracker for both partners. */
 function RecipesWorkspace({
-  coupleId,
+  spaceId,
   currentUserId,
 }: RecipesWorkspaceProps) {
-
   const [editingRecipe, setEditingRecipe] = useState<Recipe | null>(null);
   const [formValues, setFormValues] = useState<RecipeValues>(emptyValues);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [formError, setFormError] = useState('');
 
-  const recipes = useRecipes(coupleId, currentUserId);
+  const recipes = useRecipes(spaceId, currentUserId);
 
   function openCreateForm(): void {
     setEditingRecipe(null);
@@ -95,9 +90,7 @@ function RecipesWorkspace({
   }
 
   async function handleDelete(recipe: Recipe): Promise<void> {
-    const confirmed = window.confirm(
-      `Delete "${recipe.name}" from your shared recipes?`,
-    );
+    const confirmed = window.confirm(`Delete "${recipe.name}" from this space?`);
 
     if (!confirmed) {
       return;
@@ -113,19 +106,16 @@ function RecipesWorkspace({
   return (
     <div className="page-stack recipes-page">
       <section className="hero-card recipes-hero">
-        <p className="hero-card__eyebrow">Cook together</p>
-
-        <h2>Recipes we want to remember.</h2>
-
+        <p className="hero-card__eyebrow">Recipe list</p>
+        <h2>Recipes worth keeping.</h2>
         <p>
-          Save meals you want to try and record the date after you make them
-          together.
+          Save things you want to cook, then add the date after you try them.
         </p>
       </section>
 
       <div className="page-toolbar">
         <div>
-          <p className="section-heading__eyebrow">Shared list</p>
+          <p className="section-heading__eyebrow">Saved recipes</p>
           <h2>Recipes</h2>
         </div>
 
@@ -156,12 +146,8 @@ function RecipesWorkspace({
           <span className="empty-state__mark" aria-hidden="true">
             ♨
           </span>
-
           <h3>No recipes saved yet</h3>
-
-          <p>
-            Add the first recipe you want to try together.
-          </p>
+          <p>Add the first recipe you want to keep in this space.</p>
         </section>
       ) : null}
 
@@ -259,7 +245,6 @@ function RecipesWorkspace({
             <div className="form-stack">
               <label className="field-group">
                 <span>Recipe name</span>
-
                 <input
                   autoFocus
                   maxLength={140}
@@ -276,7 +261,6 @@ function RecipesWorkspace({
 
               <label className="field-group">
                 <span>Date tried</span>
-
                 <input
                   type="date"
                   value={formValues.dateTried}
@@ -287,7 +271,6 @@ function RecipesWorkspace({
                     }))
                   }
                 />
-
                 <small>Leave blank if you have not tried it yet.</small>
               </label>
 
@@ -310,8 +293,7 @@ function RecipesWorkspace({
                   className="primary-button"
                   type="button"
                   disabled={
-                    !formValues.name.trim() ||
-                    recipes.busyRecipeId !== null
+                    !formValues.name.trim() || recipes.busyRecipeId !== null
                   }
                   onClick={() => void handleSubmit()}
                 >

@@ -1,11 +1,14 @@
-/**
- * Shared database and form types for the saved-places feature.
- */
-export type PlaceCategory = 'food' | 'coffee' | 'drinks' | 'dessert' | 'recreation';
+/** Shared database and form types for the saved-places feature. */
+export type PlaceCategory =
+  | 'food'
+  | 'coffee'
+  | 'drinks'
+  | 'dessert'
+  | 'recreation';
 
 export interface Place {
   id: string;
-  couple_id: string;
+  space_id: string;
   created_by: string;
   name: string;
   category: PlaceCategory;

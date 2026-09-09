@@ -7,9 +7,6 @@ interface LoginLocationState {
   from?: string;
 }
 
-/**
- * Private email-and-password sign-in page for the two approved accounts.
- */
 export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -31,7 +28,7 @@ export function LoginPage() {
       await signIn(email, password);
       navigate(destination, { replace: true });
     } catch {
-      // The context stores the friendly Supabase authentication message.
+      // AuthProvider stores the friendly Supabase authentication message.
     } finally {
       setSubmitting(false);
     }
@@ -41,13 +38,13 @@ export function LoginPage() {
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="login-title">
         <div className="auth-card__mark" aria-hidden="true">
-          <span>♥</span>
+          <span>PB</span>
         </div>
 
-        <p className="auth-card__eyebrow">A private place for two</p>
+        <p className="auth-card__eyebrow">Plan Buddy</p>
         <h1 id="login-title">Welcome back</h1>
         <p className="auth-card__intro">
-          Sign in to save the next place, plan the next date, or leave something sweet.
+          Sign in to open your spaces, saved places, recipes, and plans.
         </p>
 
         <form className="auth-form" onSubmit={handleSubmit}>
@@ -87,7 +84,9 @@ export function LoginPage() {
           </button>
         </form>
 
-        <p className="auth-card__privacy">Access is limited to your two approved accounts.</p>
+        <p className="auth-card__privacy">
+          Your account only sees spaces you created or joined.
+        </p>
       </section>
     </main>
   );

@@ -1,58 +1,46 @@
 import { Link } from 'react-router-dom';
 import { InstallAppCard } from '../components/pwa/InstallAppCard';
 import { AppIcon } from '../components/ui/AppIcon';
-import { useCouple } from '../hooks/useCouple';
+import { useSpace } from '../hooks/useSpace';
 
 const quickActions = [
-  {
-    to: '/ideas',
-    icon: 'ideas' as const,
-    label: 'Add a date idea',
-    detail: 'Save something for later.',
-  },
   {
     to: '/places',
     icon: 'places' as const,
     label: 'Save a place',
-    detail: 'Food, coffee, drinks, dessert, or fun.',
+    detail: 'Keep restaurants, cafés, attractions, and other spots together.',
   },
   {
     to: '/recipes',
     icon: 'recipes' as const,
     label: 'Save a recipe',
-    detail: 'Remember what to try and when you made it.',
+    detail: 'Build a shared list of things you want to cook or try.',
   },
   {
-    to: '/bets',
-    icon: 'bets' as const,
-    label: 'Make a bet',
-    detail: 'Set the predictions and build your wheels.',
-  },
-  {
-    to: '/notes',
-    icon: 'notes' as const,
-    label: 'Leave a note',
-    detail: 'Send a note or a surprise popup.',
+    to: '/settings',
+    icon: 'settings' as const,
+    label: 'Manage spaces',
+    detail: 'Switch spaces and see who belongs to the active one.',
   },
 ];
 
-/** Shared landing page with live couple names and database-backed totals. */
 export function DashboardPage() {
-  const { workspace } = useCouple();
+  const { workspace } = useSpace();
 
   if (!workspace) return null;
 
-  const { currentMember, partnerMember, counts } = workspace;
+  const { currentMember, activeSpace, counts } = workspace;
+  const firstName =
+    currentMember.profile.first_name || currentMember.profile.display_name;
 
   return (
     <div className="page-stack">
       <section className="hero-card">
-        <p className="hero-card__eyebrow">Hello {currentMember.profile.first_name}</p>
-        <h2>
-          Keep the good ideas somewhere you and {partnerMember.profile.first_name} will remember.
-        </h2>
+        <p className="hero-card__eyebrow">Hi {firstName}</p>
+        <h2>{activeSpace.name} is ready.</h2>
         <p>
-          A shared list for spontaneous plans, favourite spots, playful bets, and small messages meant for one another.
+          Keep useful ideas, places, recipes, and future plans organized in one
+          shared space.
         </p>
       </section>
 
@@ -60,7 +48,7 @@ export function DashboardPage() {
         <div className="section-heading">
           <div>
             <p className="section-heading__eyebrow">Start here</p>
-            <h2 id="quick-actions-title">What are you thinking?</h2>
+            <h2 id="quick-actions-title">What do you want to save?</h2>
           </div>
         </div>
 
@@ -74,7 +62,9 @@ export function DashboardPage() {
                 <strong>{action.label}</strong>
                 <small>{action.detail}</small>
               </span>
-              <span className="quick-action-card__arrow" aria-hidden="true">→</span>
+              <span className="quick-action-card__arrow" aria-hidden="true">
+                →
+              </span>
             </Link>
           ))}
         </div>
@@ -82,18 +72,18 @@ export function DashboardPage() {
 
       <InstallAppCard />
 
-      <section className="summary-card" aria-label="Shared list summary">
+      <section className="summary-card" aria-label="Active space summary">
         <div>
-          <strong>{counts.dateIdeas}</strong>
-          <span>Date ideas</span>
+          <strong>{counts.activities}</strong>
+          <span>Activities</span>
         </div>
         <div>
           <strong>{counts.savedPlaces}</strong>
           <span>Saved places</span>
         </div>
         <div>
-          <strong>{counts.unreadNotes}</strong>
-          <span>Unread notes</span>
+          <strong>{counts.recipes}</strong>
+          <span>Recipes</span>
         </div>
       </section>
     </div>

@@ -4,31 +4,25 @@ import { supabase } from '../lib/supabase';
 import type { Place, PlaceValues } from '../types/place';
 
 interface CreatePlaceOptions {
-  coupleId: string;
+  spaceId: string;
   currentUserId: string;
   values: PlaceValues;
 }
 
 interface UpdatePlaceOptions {
-  coupleId: string;
+  spaceId: string;
   placeId: string;
   values: PlaceValues;
 }
 
 const placeColumns =
-  'id, couple_id, created_by, name, category, location, address, website_url, maps_url, notes, visited, is_favorite, created_at, updated_at';
+  'id, space_id, created_by, name, category, location, address, website_url, maps_url, notes, visited, is_favorite, created_at, updated_at';
 
-/**
- * Converts unknown Supabase errors into stable application errors.
- */
 function toError(error: unknown, fallbackMessage: string): Error {
   if (error instanceof Error) return error;
   return new Error(fallbackMessage);
 }
 
-/**
- * Builds the database payload in one place so create and edit stay consistent.
- */
 function buildPlacePayload(values: PlaceValues) {
   const location =
     values.location.trim() || inferLocationFromAddress(values.address);
@@ -46,14 +40,11 @@ function buildPlacePayload(values: PlaceValues) {
   };
 }
 
-/**
- * Loads every saved place available to the couple through RLS.
- */
-export async function listPlaces(coupleId: string): Promise<Place[]> {
+export async function listPlaces(spaceId: string): Promise<Place[]> {
   const result = await supabase
     .from('places')
     .select(placeColumns)
-    .eq('couple_id', coupleId)
+    .eq('space_id', spaceId)
     .order('is_favorite', { ascending: false })
     .order('visited', { ascending: true })
     .order('updated_at', { ascending: false })
@@ -66,18 +57,15 @@ export async function listPlaces(coupleId: string): Promise<Place[]> {
   return result.data;
 }
 
-/**
- * Creates a shared place for the authenticated member.
- */
 export async function createPlace({
-  coupleId,
+  spaceId,
   currentUserId,
   values,
 }: CreatePlaceOptions): Promise<Place> {
   const result = await supabase
     .from('places')
     .insert({
-      couple_id: coupleId,
+      space_id: spaceId,
       created_by: currentUserId,
       ...buildPlacePayload(values),
     })
@@ -91,11 +79,8 @@ export async function createPlace({
   return result.data;
 }
 
-/**
- * Updates only editable place fields and confirms couple ownership in the query.
- */
 export async function updatePlace({
-  coupleId,
+  spaceId,
   placeId,
   values,
 }: UpdatePlaceOptions): Promise<Place> {
@@ -103,7 +88,7 @@ export async function updatePlace({
     .from('places')
     .update(buildPlacePayload(values))
     .eq('id', placeId)
-    .eq('couple_id', coupleId)
+    .eq('space_id', spaceId)
     .select(placeColumns)
     .single<Place>();
 
@@ -114,11 +99,8 @@ export async function updatePlace({
   return result.data;
 }
 
-/**
- * Applies a small partial change from the card controls.
- */
 export async function patchPlace(
-  coupleId: string,
+  spaceId: string,
   placeId: string,
   patch: Partial<Pick<Place, 'is_favorite' | 'visited'>>,
 ): Promise<Place> {
@@ -126,7 +108,7 @@ export async function patchPlace(
     .from('places')
     .update(patch)
     .eq('id', placeId)
-    .eq('couple_id', coupleId)
+    .eq('space_id', spaceId)
     .select(placeColumns)
     .single<Place>();
 
@@ -137,15 +119,12 @@ export async function patchPlace(
   return result.data;
 }
 
-/**
- * Permanently removes a place from the shared library.
- */
-export async function deletePlace(coupleId: string, placeId: string): Promise<void> {
+export async function deletePlace(spaceId: string, placeId: string): Promise<void> {
   const result = await supabase
     .from('places')
     .delete()
     .eq('id', placeId)
-    .eq('couple_id', coupleId);
+    .eq('space_id', spaceId);
 
   if (result.error) {
     throw toError(result.error, 'Unable to delete this place.');

@@ -1,13 +1,12 @@
-/**
- * A shared recipe saved by either partner.
- */
 export interface Recipe {
   id: string;
-  couple_id: string;
+  space_id: string;
   name: string;
+  source_url: string | null;
+  notes: string | null;
   date_tried: string | null;
+  is_favorite: boolean;
   created_by: string;
-  updated_by: string;
   created_at: string;
   updated_at: string;
 }

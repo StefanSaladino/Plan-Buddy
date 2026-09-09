@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { AuthProvider } from './contexts/AuthProvider';
-import { CoupleProvider } from './contexts/CoupleProvider';
+import { SpaceProvider } from './contexts/SpaceProvider';
 import './styles/index.css';
 import { registerServiceWorker } from './pwa/registerServiceWorker';
 
@@ -18,9 +18,9 @@ createRoot(rootElement).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <CoupleProvider>
+        <SpaceProvider>
           <App />
-        </CoupleProvider>
+        </SpaceProvider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,

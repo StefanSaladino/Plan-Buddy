@@ -5,7 +5,7 @@ import { PlaceFilters } from '../components/places/PlaceFilters';
 import { PlaceForm } from '../components/places/PlaceForm';
 import { PlacesMapModal } from '../components/places/PlacesMapModal';
 import { AppIcon } from '../components/ui/AppIcon';
-import { useCouple } from '../hooks/useCouple';
+import { useSpace } from '../hooks/useSpace';
 import {
   createPlace,
   deletePlace,
@@ -21,9 +21,6 @@ import {
   type PlaceValues,
 } from '../types/place';
 
-/**
- * Keeps favourites first, unvisited places next, then recently changed places.
- */
 function sortPlaces(places: Place[]): Place[] {
   return [...places].sort((first, second) => {
     if (first.is_favorite !== second.is_favorite) {
@@ -38,7 +35,6 @@ function sortPlaces(places: Place[]): Place[] {
   });
 }
 
-/** Checks a place against the selected flexible location grouping. */
 function matchesLocationFilter(place: Place, locationFilter: string): boolean {
   if (locationFilter === ALL_LOCATIONS_FILTER) return true;
   if (locationFilter === UNKNOWN_LOCATION_FILTER) return !place.location?.trim();
@@ -51,11 +47,8 @@ function matchesLocationFilter(place: Place, locationFilter: string): boolean {
   );
 }
 
-/**
- * Complete shared place library with categories, search, links, and quick actions.
- */
 export function PlacesPage() {
-  const { workspace, refreshWorkspace } = useCouple();
+  const { workspace, refreshWorkspace } = useSpace();
   const [places, setPlaces] = useState<Place[]>([]);
   const [filter, setFilter] = useState<PlaceFilter>('all');
   const [locationFilter, setLocationFilter] = useState(ALL_LOCATIONS_FILTER);
@@ -72,22 +65,24 @@ export function PlacesPage() {
   const [deleting, setDeleting] = useState(false);
   const [busyPlaceId, setBusyPlaceId] = useState<string | null>(null);
 
+  const activeSpaceId = workspace?.activeSpace.id ?? null;
+
   const loadSavedPlaces = useCallback(async () => {
-    if (!workspace) return;
+    if (!activeSpaceId) return;
 
     setLoading(true);
     setLoadError(null);
 
     try {
-      setPlaces(await listPlaces(workspace.couple.id));
+      setPlaces(await listPlaces(activeSpaceId));
     } catch (error) {
       setLoadError(
-        error instanceof Error ? error.message : 'Unable to load the shared places.',
+        error instanceof Error ? error.message : 'Unable to load saved places.',
       );
     } finally {
       setLoading(false);
     }
-  }, [workspace]);
+  }, [activeSpaceId]);
 
   useEffect(() => {
     void loadSavedPlaces();
@@ -133,10 +128,6 @@ export function PlacesPage() {
     setLocationFilter(ALL_LOCATIONS_FILTER);
   }, [locationFilter, locationOptions, unknownLocationCount]);
 
-  /**
-   * Location is applied first so every category/status count reflects the
-   * currently selected location rather than the complete place library.
-   */
   const locationFilteredPlaces = useMemo(
     () => places.filter((place) => matchesLocationFilter(place, locationFilter)),
     [locationFilter, places],
@@ -213,7 +204,7 @@ export function PlacesPage() {
     try {
       if (editingPlace) {
         const updatedPlace = await updatePlace({
-          coupleId: workspace.couple.id,
+          spaceId: workspace.activeSpace.id,
           placeId: editingPlace.id,
           values,
         });
@@ -227,7 +218,7 @@ export function PlacesPage() {
         );
       } else {
         const createdPlace = await createPlace({
-          coupleId: workspace.couple.id,
+          spaceId: workspace.activeSpace.id,
           currentUserId: workspace.currentMember.user_id,
           values,
         });
@@ -258,7 +249,12 @@ export function PlacesPage() {
     setLoadError(null);
 
     try {
-      const updatedPlace = await patchPlace(workspace.couple.id, place.id, patch);
+      const updatedPlace = await patchPlace(
+        workspace.activeSpace.id,
+        place.id,
+        patch,
+      );
+
       setPlaces((current) =>
         sortPlaces(
           current.map((currentPlace) =>
@@ -282,7 +278,7 @@ export function PlacesPage() {
     setDeleteError(null);
 
     try {
-      await deletePlace(workspace.couple.id, placeToDelete.id);
+      await deletePlace(workspace.activeSpace.id, placeToDelete.id);
       setPlaces((current) => current.filter((place) => place.id !== placeToDelete.id));
       setPlaceToDelete(null);
       void refreshWorkspace();
@@ -301,7 +297,7 @@ export function PlacesPage() {
     <div className="page-stack">
       <section className="page-toolbar">
         <div>
-          <p className="section-heading__eyebrow">Our shortlist</p>
+          <p className="section-heading__eyebrow">Saved places</p>
           <h2>Places worth remembering</h2>
         </div>
         <button className="compact-button" type="button" onClick={openCreateForm}>
@@ -317,7 +313,9 @@ export function PlacesPage() {
           type="search"
           value={searchQuery}
           placeholder="Search names, locations, addresses, or notes"
-          onChange={(event: ChangeEvent<HTMLInputElement>) => setSearchQuery(event.target.value)}
+          onChange={(event: ChangeEvent<HTMLInputElement>) =>
+            setSearchQuery(event.target.value)
+          }
         />
         {searchQuery ? (
           <button
@@ -345,11 +343,16 @@ export function PlacesPage() {
           <div className="places-map-action__copy">
             <strong>
               {visiblePlaces.length}{' '}
-              {visiblePlaces.length === 1 ? 'place matches' : 'places match'} the current filters
+              {visiblePlaces.length === 1 ? 'place matches' : 'places match'} the
+              current filters
             </strong>
             <span>Open a map containing exactly these visible results.</span>
           </div>
-          <button className="secondary-button" type="button" onClick={() => setMapOpen(true)}>
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={() => setMapOpen(true)}
+          >
             <AppIcon name="map" size={18} />
             View {visiblePlaces.length} on map
           </button>
@@ -380,7 +383,7 @@ export function PlacesPage() {
           <h3>Loading your places…</h3>
         </section>
       ) : visiblePlaces.length > 0 ? (
-        <section className="place-grid" aria-label="Shared saved places">
+        <section className="place-grid" aria-label="Saved places">
           {visiblePlaces.map((place) => (
             <PlaceCard
               place={place}
@@ -397,7 +400,9 @@ export function PlacesPage() {
                 })
               }
               onToggleVisited={(selectedPlace) =>
-                runQuickUpdate(selectedPlace, { visited: !selectedPlace.visited })
+                runQuickUpdate(selectedPlace, {
+                  visited: !selectedPlace.visited,
+                })
               }
             />
           ))}
@@ -410,7 +415,7 @@ export function PlacesPage() {
           <h3>{places.length === 0 ? 'No places saved yet' : 'No matching places'}</h3>
           <p>
             {places.length === 0
-              ? 'Save a restaurant, café, bar, dessert stop, or activity you both want to remember.'
+              ? 'Save restaurants, cafés, attractions, shops, or anything else you want to remember.'
               : 'Try a different category or location, or clear the search.'}
           </p>
           {places.length === 0 ? (

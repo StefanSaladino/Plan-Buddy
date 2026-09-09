@@ -26,11 +26,11 @@ function getErrorMessage(error: unknown, fallbackMessage: string): string {
   return fallbackMessage;
 }
 
-/**
- * Loads and mutates the couple's shared recipe list.
- */
+const recipeColumns =
+  'id, space_id, name, source_url, notes, date_tried, is_favorite, created_by, created_at, updated_at';
+
 export function useRecipes(
-  coupleId: string,
+  spaceId: string,
   currentUserId: string,
 ): UseRecipesResult {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -43,19 +43,8 @@ export function useRecipes(
 
     const { data, error: loadError } = await supabase
       .from('recipes')
-      .select(
-        [
-          'id',
-          'couple_id',
-          'name',
-          'date_tried',
-          'created_by',
-          'updated_by',
-          'created_at',
-          'updated_at',
-        ].join(','),
-      )
-      .eq('couple_id', coupleId)
+      .select(recipeColumns)
+      .eq('space_id', spaceId)
       .order('date_tried', {
         ascending: false,
         nullsFirst: true,
@@ -71,7 +60,7 @@ export function useRecipes(
     }
 
     setRecipes(data ?? []);
-  }, [coupleId]);
+  }, [spaceId]);
 
   useEffect(() => {
     let isActive = true;
@@ -87,27 +76,10 @@ export function useRecipes(
 
     void loadRecipes();
 
-    const channel = supabase
-      .channel(`recipes:${coupleId}`)
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'recipes',
-          filter: `couple_id=eq.${coupleId}`,
-        },
-        () => {
-          void refresh();
-        },
-      )
-      .subscribe();
-
     return () => {
       isActive = false;
-      void supabase.removeChannel(channel);
     };
-  }, [coupleId, refresh]);
+  }, [refresh]);
 
   async function createRecipe(values: RecipeValues): Promise<void> {
     const name = values.name.trim();
@@ -121,11 +93,10 @@ export function useRecipes(
 
     try {
       const { error: createError } = await supabase.from('recipes').insert({
-        couple_id: coupleId,
+        space_id: spaceId,
         name,
         date_tried: values.dateTried || null,
         created_by: currentUserId,
-        updated_by: currentUserId,
       });
 
       if (createError) {
@@ -161,10 +132,9 @@ export function useRecipes(
         .update({
           name,
           date_tried: values.dateTried || null,
-          updated_by: currentUserId,
         })
         .eq('id', recipeId)
-        .eq('couple_id', coupleId);
+        .eq('space_id', spaceId);
 
       if (updateError) {
         throw updateError;
@@ -192,7 +162,7 @@ export function useRecipes(
         .from('recipes')
         .delete()
         .eq('id', recipeId)
-        .eq('couple_id', coupleId);
+        .eq('space_id', spaceId);
 
       if (deleteError) {
         throw deleteError;

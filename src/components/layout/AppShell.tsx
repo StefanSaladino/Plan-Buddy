@@ -1,27 +1,22 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
-import { useCouple } from '../../hooks/useCouple';
-import { SurpriseNoteController } from '../notes/SurpriseNoteController';
+import { useSpace } from '../../hooks/useSpace';
 import { NetworkStatusBanner } from '../pwa/NetworkStatusBanner';
 import { BottomNavigation } from './BottomNavigation';
 import { TopBar } from './TopBar';
 
 const pageTitles: Record<string, string> = {
-  '/': 'Our space',
-  '/ideas': 'Date ideas',
+  '/': 'Plan Buddy',
   '/places': 'Saved places',
   '/recipes': 'Recipes',
-  '/bets': 'Bets',
-  '/notes': 'Little notes',
   '/settings': 'Settings',
 };
 
-/** Shared authenticated layout containing the top bar, content, and mobile nav. */
 export function AppShell() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const { workspace } = useCouple();
+  const { workspace } = useSpace();
 
   if (!workspace) return null;
 
@@ -30,15 +25,16 @@ export function AppShell() {
       await signOut();
       navigate('/login', { replace: true });
     } catch {
-      // AuthContext already exposes the underlying message when needed.
+      // AuthProvider retains the Supabase message.
     }
   }
 
   const currentProfile = workspace.currentMember.profile;
 
-  const currentFullName = [currentProfile.first_name, currentProfile.last_name]
-    .filter(Boolean)
-    .join(' ');
+  const currentFullName =
+    [currentProfile.first_name, currentProfile.last_name]
+      .filter(Boolean)
+      .join(' ') || currentProfile.display_name;
 
   return (
     <div className="app-shell">
@@ -46,8 +42,8 @@ export function AppShell() {
         displayName={currentFullName}
         email={user?.email}
         onSignOut={() => void handleSignOut()}
-        title={pageTitles[pathname] ?? 'Our space'}
-        workspaceName={workspace.couple.name}
+        title={pageTitles[pathname] ?? 'Plan Buddy'}
+        workspaceName={workspace.activeSpace.name}
       />
 
       <NetworkStatusBanner />
@@ -57,7 +53,6 @@ export function AppShell() {
       </main>
 
       <BottomNavigation />
-      <SurpriseNoteController />
     </div>
   );
 }
