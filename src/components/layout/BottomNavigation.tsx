@@ -3,7 +3,7 @@ import { AppIcon } from '../ui/AppIcon';
 
 const navigationItems = [
   { to: '/', label: 'Home', icon: 'home' as const, end: true },
-  { to: '/activities', label: 'Activities', icon: 'ideas' as const },
+  { to: '/activities', label: 'Activities', icon: 'activities' as const },
   { to: '/places', label: 'Places', icon: 'places' as const },
   { to: '/recipes', label: 'Recipes', icon: 'recipes' as const },
   { to: '/settings', label: 'Settings', icon: 'settings' as const },

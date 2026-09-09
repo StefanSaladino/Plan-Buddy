@@ -37,11 +37,16 @@ export function ActivityCard({
   onReopen,
 }: ActivityCardProps) {
   return (
-    <article className={`date-idea-card date-idea-card--${activity.status}`}>
-      <header className="date-idea-card__header">
-        <span className={`status-badge status-badge--${activity.status}`}>
-          {statusLabels[activity.status]}
-        </span>
+    <article className={`activity-card activity-card--${activity.status}`}>
+      <header className="activity-card__header">
+        <div className="activity-card__badges">
+          <span className={`status-badge status-badge--${activity.status}`}>
+            {statusLabels[activity.status]}
+          </span>
+          <span className="category-label">
+            {ACTIVITY_CATEGORY_LABELS[activity.category]}
+          </span>
+        </div>
 
         <button
           className={`favorite-button${activity.is_favorite ? ' is-active' : ''}`}
@@ -55,48 +60,40 @@ export function ActivityCard({
           aria-pressed={activity.is_favorite}
           onClick={() => void onToggleFavorite(activity)}
         >
-          <span aria-hidden="true">★</span>
+          <AppIcon name="star" size={18} />
         </button>
       </header>
 
-      <div className="date-idea-card__body">
-        <p className="section-heading__eyebrow">
-          {ACTIVITY_CATEGORY_LABELS[activity.category]}
-        </p>
-
+      <div className="activity-card__body">
         <h3>{activity.title}</h3>
 
         {activity.description ? <p>{activity.description}</p> : null}
 
-        {activity.location ? (
-          <p className="date-idea-card__date">
-            <AppIcon name="places" size={17} />
-            {activity.location}
-          </p>
-        ) : null}
+        <div className="activity-card__meta">
+          {activity.location ? (
+            <span>
+              <AppIcon name="places" size={16} />
+              {activity.location}
+            </span>
+          ) : null}
 
-        {activity.status === 'planned' && activity.planned_for ? (
-          <p className="date-idea-card__date">
-            <AppIcon name="calendar" size={17} />
-            {formatPlannedDate(activity.planned_for)}
-          </p>
-        ) : null}
+          {activity.status === 'planned' && activity.planned_for ? (
+            <span>
+              <AppIcon name="calendar" size={16} />
+              {formatPlannedDate(activity.planned_for)}
+            </span>
+          ) : null}
 
-        {activity.website_url ? (
-          <p className="date-idea-card__date">
-            <AppIcon name="external-link" size={17} />
-            <a
-              href={activity.website_url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open website
+          {activity.website_url ? (
+            <a href={activity.website_url} target="_blank" rel="noreferrer">
+              <AppIcon name="external-link" size={16} />
+              Website
             </a>
-          </p>
-        ) : null}
+          ) : null}
+        </div>
       </div>
 
-      <footer className="date-idea-card__actions">
+      <footer className="activity-card__actions">
         <button
           className="text-button"
           type="button"

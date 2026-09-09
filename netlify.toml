@@ -1,9 +1,9 @@
-# Netlify configuration for the client-rendered Together PWA.
+# Netlify configuration for the Plan Buddy PWA.
 [build]
   command = "npm run build"
   publish = "dist"
 
-# Send application routes to index.html so React Router can resolve them.
+# React Router SPA fallback.
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -25,14 +25,14 @@
     Cache-Control = "public, max-age=0, must-revalidate"
     Service-Worker-Allowed = "/"
 
-# Let deployment changes to the manifest propagate quickly.
+# Let manifest changes propagate quickly.
 [[headers]]
   for = "/manifest.webmanifest"
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
     Content-Type = "application/manifest+json"
 
-# Icons are version-stable static assets.
+# App icons are version-stable static assets.
 [[headers]]
   for = "/icons/*"
   [headers.values]

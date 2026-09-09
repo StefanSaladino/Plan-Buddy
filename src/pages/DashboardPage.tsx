@@ -6,7 +6,7 @@ import { useSpace } from '../hooks/useSpace';
 const quickActions = [
   {
     to: '/activities',
-    icon: 'ideas' as const,
+    icon: 'activities' as const,
     label: 'Add an activity',
     detail: 'Save something to do now, plan later, or mark complete.',
   },
@@ -20,7 +20,7 @@ const quickActions = [
     to: '/recipes',
     icon: 'recipes' as const,
     label: 'Save a recipe',
-    detail: 'Build a shared list of things you want to cook or try.',
+    detail: 'Build a list of things you want to cook or try.',
   },
   {
     to: '/settings',
@@ -40,21 +40,35 @@ export function DashboardPage() {
     currentMember.profile.first_name || currentMember.profile.display_name;
 
   return (
-    <div className="page-stack">
-      <section className="hero-card">
+    <div className="page-stack dashboard-page">
+      <section className="hero-card dashboard-hero">
         <p className="hero-card__eyebrow">Hi {firstName}</p>
-        <h2>{activeSpace.name} is ready.</h2>
+        <h2>{activeSpace.name}</h2>
         <p>
-          Keep activities, places, recipes, and future plans organized in one
-          space.
+          One place for the things you want to do, visit, cook, and remember.
         </p>
+      </section>
+
+      <section className="summary-card dashboard-summary" aria-label="Active space summary">
+        <div>
+          <strong>{counts.activities}</strong>
+          <span>Activities</span>
+        </div>
+        <div>
+          <strong>{counts.savedPlaces}</strong>
+          <span>Places</span>
+        </div>
+        <div>
+          <strong>{counts.recipes}</strong>
+          <span>Recipes</span>
+        </div>
       </section>
 
       <section aria-labelledby="quick-actions-title">
         <div className="section-heading">
           <div>
-            <p className="section-heading__eyebrow">Start here</p>
-            <h2 id="quick-actions-title">What do you want to save?</h2>
+            <p className="section-heading__eyebrow">Quick add</p>
+            <h2 id="quick-actions-title">What are you planning?</h2>
           </div>
         </div>
 
@@ -77,21 +91,6 @@ export function DashboardPage() {
       </section>
 
       <InstallAppCard />
-
-      <section className="summary-card" aria-label="Active space summary">
-        <div>
-          <strong>{counts.activities}</strong>
-          <span>Activities</span>
-        </div>
-        <div>
-          <strong>{counts.savedPlaces}</strong>
-          <span>Saved places</span>
-        </div>
-        <div>
-          <strong>{counts.recipes}</strong>
-          <span>Recipes</span>
-        </div>
-      </section>
     </div>
   );
 }

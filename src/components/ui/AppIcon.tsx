@@ -1,19 +1,14 @@
 interface AppIconProps {
   name:
     | 'home'
-    | 'ideas'
+    | 'activities'
     | 'places'
     | 'recipes'
-    | 'notes'
-    | 'bets'
-    | 'trophy'
-    | 'lock'
-    | 'bell'
     | 'settings'
     | 'plus'
     | 'logout'
     | 'close'
-    | 'heart'
+    | 'star'
     | 'calendar'
     | 'edit'
     | 'trash'
@@ -22,16 +17,10 @@ interface AppIconProps {
     | 'search'
     | 'external-link'
     | 'map'
-    | 'globe'
-    | 'mail'
-    | 'send'
-    | 'sparkle';
+    | 'globe';
   size?: number;
 }
 
-/**
- * Small internal icon set that avoids an additional icon dependency.
- */
 export function AppIcon({ name, size = 22 }: AppIconProps) {
   const commonProps = {
     width: size,
@@ -55,12 +44,12 @@ export function AppIcon({ name, size = 22 }: AppIconProps) {
     );
   }
 
-  if (name === 'ideas') {
+  if (name === 'activities') {
     return (
       <svg {...commonProps}>
-        <path d="M9 18h6" />
-        <path d="M10 22h4" />
-        <path d="M8.2 14.7A7 7 0 1 1 15.8 14.7c-.9.7-1.3 1.5-1.3 2.3h-5c0-.8-.4-1.6-1.3-2.3Z" />
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="m15.4 8.6-2.2 4.6-4.6 2.2 2.2-4.6Z" />
+        <circle cx="12" cy="12" r=".7" fill="currentColor" stroke="none" />
       </svg>
     );
   }
@@ -83,60 +72,11 @@ export function AppIcon({ name, size = 22 }: AppIconProps) {
     );
   }
 
-  if (name === 'notes') {
-    return (
-      <svg {...commonProps}>
-        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.7A2.5 2.5 0 0 1 4 13.5Z" />
-        <path d="M8 8h8M8 12h5" />
-      </svg>
-    );
-  }
-
-  if (name === 'bets') {
-    return (
-      <svg {...commonProps}>
-        <circle cx="8" cy="8" r="4.5" />
-        <circle cx="16" cy="16" r="4.5" />
-        <path d="M6.5 6.5h.01M9.5 9.5h.01M14.5 14.5h.01M17.5 17.5h.01" />
-        <path d="m11 11 2 2" />
-      </svg>
-    );
-  }
-
-  if (name === 'trophy') {
-    return (
-      <svg {...commonProps}>
-        <path d="M8 4h8v4a4 4 0 0 1-8 0Z" />
-        <path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4" />
-        <path d="M12 12v5M8.5 21h7M10 17h4" />
-      </svg>
-    );
-  }
-
-  if (name === 'lock') {
-    return (
-      <svg {...commonProps}>
-        <rect x="4.5" y="10" width="15" height="11" rx="2.5" />
-        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
-      </svg>
-    );
-  }
-
-  if (name === 'bell') {
-    return (
-      <svg {...commonProps}>
-        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z" />
-        <path d="M10 21h4" />
-      </svg>
-    );
-  }
-
   if (name === 'settings') {
     return (
       <svg {...commonProps}>
+        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.09a2 2 0 0 1 1 1.74v.5a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z" />
         <circle cx="12" cy="12" r="3" />
-
-        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.1A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.1A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.09.37.3.72.6 1 .3.27.69.41 1.1.4h.1v4h-.1a1.7 1.7 0 0 0-1.7.6Z" />
       </svg>
     );
   }
@@ -157,10 +97,10 @@ export function AppIcon({ name, size = 22 }: AppIconProps) {
     );
   }
 
-  if (name === 'heart') {
+  if (name === 'star') {
     return (
       <svg {...commonProps}>
-        <path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z" />
+        <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" />
       </svg>
     );
   }
@@ -232,33 +172,6 @@ export function AppIcon({ name, size = 22 }: AppIconProps) {
       <svg {...commonProps}>
         <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z" />
         <path d="M9 3v15M15 6v15" />
-      </svg>
-    );
-  }
-
-  if (name === 'mail') {
-    return (
-      <svg {...commonProps}>
-        <rect x="3" y="5" width="18" height="14" rx="2.5" />
-        <path d="m4 7 8 6 8-6" />
-      </svg>
-    );
-  }
-
-  if (name === 'send') {
-    return (
-      <svg {...commonProps}>
-        <path d="m3 11 18-8-8 18-2.5-7.5Z" />
-        <path d="M10.5 13.5 21 3" />
-      </svg>
-    );
-  }
-
-  if (name === 'sparkle') {
-    return (
-      <svg {...commonProps}>
-        <path d="M12 2.5c.7 4.5 3 6.8 7.5 7.5-4.5.7-6.8 3-7.5 7.5-.7-4.5-3-6.8-7.5-7.5 4.5-.7 6.8-3 7.5-7.5Z" />
-        <path d="M19 17.5c.25 1.6 1.1 2.45 2.5 2.5-1.4.25-2.25 1.1-2.5 2.5-.25-1.4-1.1-2.25-2.5-2.5 1.4-.05 2.25-.9 2.5-2.5Z" />
       </svg>
     );
   }

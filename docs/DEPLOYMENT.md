@@ -1,45 +1,71 @@
-# Free Netlify deployment
+# Plan Buddy Deployment
 
-## Recommended Git workflow
+## Netlify
 
-1. Push the clean repository to a private GitHub repository.
-2. In Netlify, choose **Add new project** and import the GitHub repository.
-3. Netlify reads `netlify.toml`, so the build command is `npm run build` and the publish directory is `dist`.
-4. Add these environment variables in the Netlify project settings:
+Build command:
+
+```text
+npm run build
+```
+
+Publish directory:
+
+```text
+dist
+```
+
+Required production environment variables:
 
 ```text
 VITE_SUPABASE_URL
 VITE_SUPABASE_PUBLISHABLE_KEY
+VITE_GOOGLE_MAPS_API_KEY
+VITE_GOOGLE_MAPS_MAP_ID
 ```
 
-5. Trigger a deployment.
-6. Open the generated `*.netlify.app` URL and test both accounts.
+## Supabase Auth
 
-The generated Netlify subdomain is sufficient; purchasing a custom domain is not required.
+Before production registration is used, set the final Netlify origin as the Auth Site URL and add any required redirect URLs.
 
-## Supabase authentication URL
+Keep email confirmation enabled unless the product intentionally changes that policy.
 
-Add the final Netlify URL to the allowed Auth URL configuration in Supabase. Keep the local Vite URL available for development.
+## Google Maps
 
-Typical values are:
+The browser key is shared with the existing Google Cloud project.
+
+For the Plan Buddy production hostname, add both forms to the key's website restrictions:
 
 ```text
-Site URL: https://YOUR-SITE.netlify.app
-Additional redirect URL: http://localhost:5173/**
+https://YOUR-SITE.netlify.app
+https://YOUR-SITE.netlify.app/*
 ```
 
-Together currently uses password sign-in and does not rely on an email redirect during ordinary login, but keeping the production URL correct prevents future invitation or password-reset links from pointing to localhost.
+Keep the existing Together origin and local development origins if they are still in use.
 
-## Disable public signup
+Required APIs:
 
-After both approved users exist, disable new user registration in Supabase Authentication settings. Do not delete either existing account.
+- Maps JavaScript API
+- Places API
+- Places API (New)
 
-## iPhone installation
+## Release gate
 
-On each iPhone:
+```powershell
+npm run typecheck
+npm run lint
+npm run build
+```
 
-1. Open the production URL in Safari.
-2. Tap the Share button.
-3. Choose **Add to Home Screen**.
-4. Keep the name **Together** and tap **Add**.
-5. Open the new Home Screen icon and sign in.
+Then test:
+
+- registration
+- sign in/out
+- first-space onboarding
+- space switching
+- Activities CRUD
+- Places CRUD
+- filtered Google map
+- current location permission
+- Recipes CRUD
+- install prompt / Add to Home Screen
+- iPhone safe-area layout

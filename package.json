@@ -1,15 +1,14 @@
 {
-  "name": "together-private-app",
+  "name": "plan-buddy",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --pretty false",
     "lint": "oxlint",
-    "preview": "vite preview",
-    "generate:vapid": "node scripts/generateVapidKeys.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.7",

@@ -1,9 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 
-/**
- * Prevents signed-out visitors from reaching private application routes.
- */
 export function ProtectedRoute() {
   const { loading, user } = useAuth();
   const location = useLocation();
@@ -12,9 +9,9 @@ export function ProtectedRoute() {
     return (
       <main className="route-loader" aria-live="polite">
         <span className="route-loader__mark" aria-hidden="true">
-          ♥
+          ◇
         </span>
-        <p>Opening your space…</p>
+        <p>Opening Plan Buddy…</p>
       </main>
     );
   }

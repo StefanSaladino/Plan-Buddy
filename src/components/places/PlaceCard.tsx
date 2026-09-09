@@ -19,9 +19,6 @@ const categoryLabels: Record<PlaceCategory, string> = {
   recreation: 'Recreation',
 };
 
-/**
- * Individual place card with free external links and quick shared actions.
- */
 export function PlaceCard({
   place,
   busy,
@@ -43,11 +40,15 @@ export function PlaceCard({
           className={`favorite-button${place.is_favorite ? ' is-active' : ''}`}
           type="button"
           disabled={busy}
-          aria-label={place.is_favorite ? `Remove ${place.name} from favourites` : `Add ${place.name} to favourites`}
+          aria-label={
+            place.is_favorite
+              ? `Remove ${place.name} from favourites`
+              : `Add ${place.name} to favourites`
+          }
           aria-pressed={place.is_favorite}
           onClick={() => onToggleFavorite(place)}
         >
-          <AppIcon name="heart" size={18} />
+          <AppIcon name="star" size={18} />
         </button>
       </header>
 
@@ -99,15 +100,32 @@ export function PlaceCard({
       </div>
 
       <div className="place-card__actions">
-        <button className="text-button" type="button" disabled={busy} onClick={() => onToggleVisited(place)}>
+        <button
+          className="text-button"
+          type="button"
+          disabled={busy}
+          onClick={() => onToggleVisited(place)}
+        >
           <AppIcon name={place.visited ? 'undo' : 'check'} size={17} />
           {place.visited ? 'Mark unvisited' : 'Mark visited'}
         </button>
-        <button className="text-button" type="button" disabled={busy} onClick={() => onEdit(place)}>
+
+        <button
+          className="text-button"
+          type="button"
+          disabled={busy}
+          onClick={() => onEdit(place)}
+        >
           <AppIcon name="edit" size={17} />
           Edit
         </button>
-        <button className="text-button text-button--danger" type="button" disabled={busy} onClick={() => onDelete(place)}>
+
+        <button
+          className="text-button text-button--danger"
+          type="button"
+          disabled={busy}
+          onClick={() => onDelete(place)}
+        >
           <AppIcon name="trash" size={17} />
           Delete
         </button>

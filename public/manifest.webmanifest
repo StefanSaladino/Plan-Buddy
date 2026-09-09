@@ -1,15 +1,39 @@
 {
   "id": "/",
-  "name": "Together",
-  "short_name": "Together",
-  "description": "A private shared space for date ideas, favourite places, playful bets, reminders, and little notes.",
+  "name": "Plan Buddy",
+  "short_name": "Plan Buddy",
+  "description": "Plan activities, save places, keep recipes, and organize shared ideas in flexible spaces.",
+  "lang": "en-CA",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#fbf7f2",
-  "theme_color": "#8d3f5b",
-  "categories": ["lifestyle", "social"],
+  "background_color": "#f3f5f2",
+  "theme_color": "#2f6258",
+  "categories": ["productivity", "lifestyle"],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Activities",
+      "short_name": "Activities",
+      "description": "Open your saved and planned activities.",
+      "url": "/activities"
+    },
+    {
+      "name": "Places",
+      "short_name": "Places",
+      "description": "Open your saved places.",
+      "url": "/places"
+    },
+    {
+      "name": "Recipes",
+      "short_name": "Recipes",
+      "description": "Open your saved recipes.",
+      "url": "/recipes"
+    }
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",

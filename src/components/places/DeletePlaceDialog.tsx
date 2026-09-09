@@ -8,9 +8,6 @@ interface DeletePlaceDialogProps {
   onConfirm: () => Promise<void>;
 }
 
-/**
- * Explicit confirmation prevents accidental deletion on a touch screen.
- */
 export function DeletePlaceDialog({
   place,
   deleting,
@@ -31,7 +28,7 @@ export function DeletePlaceDialog({
         <p className="section-heading__eyebrow">Remove place</p>
         <h2 id="delete-place-title">Delete “{place.name}”?</h2>
         <p id="delete-place-description">
-          This removes it from the shared list for both of you. This action cannot be undone.
+          This permanently removes the place from this space.
         </p>
 
         {error ? (
@@ -41,10 +38,21 @@ export function DeletePlaceDialog({
         ) : null}
 
         <div className="confirm-dialog__actions">
-          <button className="secondary-button" type="button" onClick={onCancel} disabled={deleting}>
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={onCancel}
+            disabled={deleting}
+          >
             Keep it
           </button>
-          <button className="danger-button" type="button" onClick={() => void onConfirm()} disabled={deleting}>
+
+          <button
+            className="danger-button"
+            type="button"
+            onClick={() => void onConfirm()}
+            disabled={deleting}
+          >
             {deleting ? 'Deleting…' : 'Delete place'}
           </button>
         </div>

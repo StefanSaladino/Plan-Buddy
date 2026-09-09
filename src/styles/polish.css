@@ -1,0 +1,372 @@
+/* =========================================================
+   PLAN BUDDY PRODUCT POLISH
+========================================================= */
+
+.page-stack {
+  gap: 1.35rem;
+}
+
+.hero-card,
+.summary-card,
+.empty-state,
+.quick-action-card,
+.place-card,
+.recipe-card,
+.activity-card {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-card {
+  min-height: 12rem;
+  padding: 1.55rem;
+  background: var(--color-surface);
+}
+
+.hero-card::after {
+  content: '';
+  right: -3.5rem;
+  bottom: -3.5rem;
+  width: 10rem;
+  height: 10rem;
+  border: 1.25rem solid var(--color-accent-soft);
+  border-radius: 50%;
+  color: transparent;
+  font-size: 0;
+  transform: none;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  right: 4.2rem;
+  bottom: 2.1rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-highlight);
+}
+
+.dashboard-hero h2 {
+  max-width: 20ch;
+}
+
+.dashboard-summary {
+  margin-top: -0.35rem;
+}
+
+.quick-action-grid {
+  gap: 0.72rem;
+}
+
+.quick-action-card {
+  min-width: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.quick-action-card__icon {
+  border-radius: 0.78rem;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+}
+
+.quick-action-card__arrow {
+  color: var(--color-muted);
+}
+
+.filter-row {
+  padding-block: 0.08rem 0.4rem;
+}
+
+.filter-chip {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.filter-chip.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.favorite-button {
+  border-radius: 0.72rem;
+}
+
+.favorite-button.is-active {
+  border-color: rgba(224, 173, 86, 0.35);
+  background: #fbf4e5;
+  color: #9a6d1c;
+}
+
+.favorite-button.is-active svg {
+  fill: currentColor;
+}
+
+.activity-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.activity-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 1rem;
+  padding: 1.05rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.activity-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.2rem;
+  background: var(--color-border-strong);
+}
+
+.activity-card--planned::before {
+  background: var(--color-accent);
+}
+
+.activity-card--done::before {
+  background: var(--color-success);
+}
+
+.activity-card__header,
+.activity-card__actions,
+.sheet-card__header,
+.sheet-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.activity-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.category-label {
+  color: var(--color-muted);
+  font-size: 0.74rem;
+  font-weight: 730;
+}
+
+.activity-card__body h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.25rem;
+}
+
+.activity-card__body > p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.activity-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.activity-card__meta span,
+.activity-card__meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-accent-deep);
+  font-size: 0.8rem;
+  font-weight: 720;
+}
+
+.activity-card__meta a:hover {
+  text-decoration: underline;
+}
+
+.activity-card__actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding-top: 0.1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.status-badge--saved {
+  background: var(--color-surface-soft);
+  color: var(--color-muted);
+}
+
+.status-badge--planned {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+}
+
+.status-badge--done {
+  background: #e6eee8;
+  color: #466252;
+}
+
+.modal-backdrop {
+  background: rgba(24, 33, 31, 0.38);
+  backdrop-filter: blur(5px);
+}
+
+.sheet-card,
+.confirm-dialog {
+  width: min(100%, 40rem);
+  max-height: calc(100vh - env(safe-area-inset-top));
+  margin: 0 auto;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-modal);
+}
+
+.sheet-card {
+  padding: 1.2rem 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+
+.sheet-card__header {
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+
+.sheet-card__header h2,
+.confirm-dialog h2 {
+  margin-bottom: 0;
+  font-size: 1.65rem;
+}
+
+.sheet-card__actions {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.field-group input[type='text'],
+.field-group input[type='url'],
+.field-group select,
+.field-group textarea,
+.date-input-shell {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.field-group input[type='text'],
+.field-group input[type='url'],
+.field-group select {
+  min-height: 3.1rem;
+  padding: 0.76rem 0.88rem;
+}
+
+.field-group textarea {
+  padding: 0.82rem 0.88rem;
+  line-height: 1.5;
+}
+
+.field-group input[type='text']:focus,
+.field-group input[type='url']:focus,
+.field-group select:focus,
+.field-group textarea:focus,
+.date-input-shell:focus-within {
+  border-color: rgba(47, 98, 88, 0.58);
+  box-shadow: 0 0 0 4px rgba(47, 98, 88, 0.08);
+  outline: none;
+}
+
+.segmented-control {
+  background: var(--color-surface-soft);
+}
+
+.segmented-control button.is-active {
+  color: var(--color-accent-deep);
+  box-shadow: 0 3px 10px rgba(25, 38, 34, 0.08);
+}
+
+.places-search {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.places-map-action {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.place-card {
+  border-radius: var(--radius-md);
+}
+
+.category-badge {
+  background: var(--color-surface-soft);
+  color: var(--color-muted);
+}
+
+.visited-label {
+  background: #e6eee8;
+  color: #466252;
+}
+
+.recipe-card {
+  border-radius: var(--radius-md);
+}
+
+.install-app-card {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.install-app-card__icon {
+  color: var(--color-accent);
+  background: transparent;
+}
+
+.workspace-error-card {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.inline-error {
+  border-color: rgba(155, 61, 70, 0.22);
+  background: var(--color-danger-soft);
+}
+
+@media (min-width: 42rem) {
+  .activity-grid,
+  .place-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sheet-card,
+  .confirm-dialog {
+    margin: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-backdrop {
+    align-items: center;
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .quick-action-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

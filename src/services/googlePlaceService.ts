@@ -5,7 +5,7 @@ import type {
 } from '../lib/googleMaps';
 import type { Place } from '../types/place';
 
-const CACHE_PREFIX = 'together:google-place-id:';
+const CACHE_PREFIX = 'plan-buddy:google-place-id:';
 const MAX_CONCURRENT_LOOKUPS = 3;
 
 interface CachedPlaceId {
@@ -345,3 +345,4 @@ export async function resolveSavedPlaces(
     unmatched: results.filter((result): result is UnmatchedGooglePlace => !isResolvedPlace(result)),
   };
 }
+

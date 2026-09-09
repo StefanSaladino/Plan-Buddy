@@ -32,10 +32,6 @@ const categories: Array<{ value: PlaceCategory; label: string }> = [
   { value: 'recreation', label: 'Recreation' },
 ];
 
-/**
- * Mobile-first place editor. The sheet header and actions stay visible while
- * only the form body scrolls, preventing the close button from moving offscreen.
- */
 export function PlaceForm({
   place,
   submitting,
@@ -70,7 +66,6 @@ export function PlaceForm({
     setValidationError(null);
   }, [place]);
 
-  /** Lock the page behind the sheet and support the Escape key on desktop. */
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     const previousOverscrollBehavior = document.body.style.overscrollBehavior;
@@ -139,7 +134,7 @@ export function PlaceForm({
       }}
     >
       <form
-        className="idea-form-card place-form-card"
+        className="sheet-card place-form-card"
         role="dialog"
         aria-modal="true"
         aria-labelledby="place-form-title"
@@ -150,10 +145,10 @@ export function PlaceForm({
         }}
         onPointerDown={(event) => event.stopPropagation()}
       >
-        <header className="idea-form-card__header">
+        <header className="sheet-card__header">
           <div>
             <p className="section-heading__eyebrow">
-              {place ? 'Update the details' : 'Save it for later'}
+              {place ? 'Update details' : 'Save for later'}
             </p>
             <h2 id="place-form-title">{place ? 'Edit place' : 'Add a place'}</h2>
           </div>
@@ -209,7 +204,7 @@ export function PlaceForm({
               type="text"
               maxLength={120}
               value={values.location}
-              placeholder="Toronto, Ontario, Canada, California…"
+              placeholder="Toronto, Ontario, Canada…"
               onChange={(event) =>
                 setValues((current) => ({
                   ...current,
@@ -218,8 +213,8 @@ export function PlaceForm({
               }
             />
             <small>
-              Use any grouping that helps you organize places, such as a city,
-              province, state, or country.
+              Use whatever grouping helps you organize places: city, region, state,
+              province, or country.
             </small>
           </label>
 
@@ -247,8 +242,7 @@ export function PlaceForm({
               }}
             />
             <small>
-              Used for Google Maps. We may suggest a location from the address,
-              but you can replace it with any label you prefer.
+              Used for Google Maps. You can still use any location label you prefer.
             </small>
           </label>
 
@@ -283,7 +277,7 @@ export function PlaceForm({
                 setValues((current) => ({ ...current, mapsUrl: event.target.value }))
               }
             />
-            <small>In Google Maps, choose Share, then copy and paste the link here.</small>
+            <small>In Google Maps, choose Share, then copy the link here.</small>
           </label>
 
           <label className="field-group">
@@ -294,7 +288,7 @@ export function PlaceForm({
               rows={4}
               maxLength={1500}
               value={values.notes}
-              placeholder="What should we order, when should we go, or why did this look good?"
+              placeholder="What should you order, when should you go, or why did this look good?"
               onChange={(event) =>
                 setValues((current) => ({ ...current, notes: event.target.value }))
               }
@@ -313,7 +307,7 @@ export function PlaceForm({
                   }))
                 }
               />
-              <span aria-hidden="true">♥</span>
+              <AppIcon name="star" size={18} />
               Favourite
             </label>
 
@@ -340,7 +334,7 @@ export function PlaceForm({
           ) : null}
         </div>
 
-        <footer className="idea-form-card__actions place-form-card__actions">
+        <footer className="sheet-card__actions place-form-card__actions">
           <button
             className="secondary-button"
             type="button"
@@ -349,6 +343,7 @@ export function PlaceForm({
           >
             Cancel
           </button>
+
           <button className="primary-button" type="submit" disabled={submitting}>
             {submitting ? 'Saving…' : place ? 'Save changes' : 'Save place'}
           </button>

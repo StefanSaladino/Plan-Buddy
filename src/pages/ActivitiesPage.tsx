@@ -76,9 +76,7 @@ export function ActivitiesPage() {
       setActivities(sortActivities(await listActivities(activeSpaceId)));
     } catch (error) {
       setLoadError(
-        error instanceof Error
-          ? error.message
-          : 'Unable to load activities.',
+        error instanceof Error ? error.message : 'Unable to load activities.',
       );
     } finally {
       setLoading(false);
@@ -164,9 +162,7 @@ export function ActivitiesPage() {
         setActivities((current) =>
           sortActivities(
             current.map((activity) =>
-              activity.id === updatedActivity.id
-                ? updatedActivity
-                : activity,
+              activity.id === updatedActivity.id ? updatedActivity : activity,
             ),
           ),
         );
@@ -188,9 +184,7 @@ export function ActivitiesPage() {
       void refreshWorkspace();
     } catch (error) {
       setFormError(
-        error instanceof Error
-          ? error.message
-          : 'Unable to save this activity.',
+        error instanceof Error ? error.message : 'Unable to save this activity.',
       );
     } finally {
       setSubmitting(false);
@@ -199,9 +193,7 @@ export function ActivitiesPage() {
 
   const runQuickUpdate = async (
     activity: Activity,
-    patch: Partial<
-      Pick<Activity, 'is_favorite' | 'status' | 'planned_for'>
-    >,
+    patch: Partial<Pick<Activity, 'is_favorite' | 'status' | 'planned_for'>>,
   ) => {
     if (!workspace) return;
 
@@ -228,9 +220,7 @@ export function ActivitiesPage() {
       void refreshWorkspace();
     } catch (error) {
       setLoadError(
-        error instanceof Error
-          ? error.message
-          : 'Unable to update this activity.',
+        error instanceof Error ? error.message : 'Unable to update this activity.',
       );
     } finally {
       setBusyActivityId(null);
@@ -252,9 +242,7 @@ export function ActivitiesPage() {
       void refreshWorkspace();
     } catch (error) {
       setDeleteError(
-        error instanceof Error
-          ? error.message
-          : 'Unable to delete this activity.',
+        error instanceof Error ? error.message : 'Unable to delete this activity.',
       );
     } finally {
       setDeleting(false);
@@ -264,28 +252,20 @@ export function ActivitiesPage() {
   if (!workspace) return null;
 
   return (
-    <div className="page-stack">
+    <div className="page-stack activities-page">
       <section className="page-toolbar">
         <div>
           <p className="section-heading__eyebrow">Things to do</p>
           <h2>Activities</h2>
         </div>
 
-        <button
-          className="compact-button"
-          type="button"
-          onClick={openCreateForm}
-        >
+        <button className="compact-button" type="button" onClick={openCreateForm}>
           <AppIcon name="plus" size={18} />
           Add activity
         </button>
       </section>
 
-      <ActivityFilters
-        activeFilter={filter}
-        counts={counts}
-        onChange={setFilter}
-      />
+      <ActivityFilters activeFilter={filter} counts={counts} onChange={setFilter} />
 
       {loadError ? (
         <section className="inline-error" role="alert">
@@ -312,7 +292,7 @@ export function ActivitiesPage() {
           <h3>Loading activities…</h3>
         </section>
       ) : visibleActivities.length > 0 ? (
-        <section className="date-idea-grid" aria-label="Activities">
+        <section className="activity-grid" aria-label="Activities">
           {visibleActivities.map((activity) => (
             <ActivityCard
               activity={activity}

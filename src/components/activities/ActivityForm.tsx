@@ -102,13 +102,13 @@ export function ActivityForm({
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={onCancel}>
       <section
-        className="idea-form-card"
+        className="sheet-card"
         role="dialog"
         aria-modal="true"
         aria-labelledby="activity-form-title"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <header className="idea-form-card__header">
+        <header className="sheet-card__header">
           <div>
             <p className="section-heading__eyebrow">
               {activity ? 'Update activity' : 'New activity'}
@@ -271,8 +271,8 @@ export function ActivityForm({
                 }))
               }
             />
-            <span aria-hidden="true">★</span>
-            Mark as a favourite
+            <AppIcon name="star" size={18} />
+            Favourite
           </label>
 
           {validationError || serverError ? (
@@ -282,7 +282,7 @@ export function ActivityForm({
           ) : null}
         </div>
 
-        <footer className="idea-form-card__actions">
+        <footer className="sheet-card__actions">
           <button
             className="secondary-button"
             type="button"

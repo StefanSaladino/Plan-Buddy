@@ -1,0 +1,31 @@
+/* Plan Buddy — decorative hero artwork must never cover interactive content. */
+
+.hero-card::before,
+.hero-card::after {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-card::after {
+  opacity: 0.38;
+}
+
+.hero-card::before {
+  opacity: 0.58;
+}
+
+.hero-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Extra protection for forms/controls inside hero cards such as "Create another space". */
+.hero-card form,
+.hero-card input,
+.hero-card select,
+.hero-card textarea,
+.hero-card button,
+.hero-card label {
+  position: relative;
+  z-index: 2;
+}

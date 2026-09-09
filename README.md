@@ -1,125 +1,83 @@
-# Together
+# Plan Buddy
 
-A private, mobile-first React app for two people to share date ideas, save places, and leave little notes.
+Plan Buddy is a mobile-first React PWA for organizing activities, saved places, recipes, and shared plans inside flexible spaces.
 
-The project has a strict **$0 operating-cost target**. It uses React and Vite in the browser, Supabase Free for authentication and PostgreSQL, and Netlify Free for hosting.
+A user can register, create one or more spaces, use a space alone, and later share a space with other people. Supabase Row Level Security keeps every space isolated.
 
-## Current status
+## Current product
 
-Phases 1 through 9 are implemented:
+- email/password registration and sign-in
+- optional Supabase email confirmation
+- one-user and multi-user-ready spaces
+- multiple spaces per user
+- activities with Saved / Planned / Done states
+- activity categories, favourites, locations, websites, details, and planned dates
+- saved places with filters, favourites, visited state, website links, and Google Maps
+- lazy-loaded filtered Google Maps view
+- saved recipes
+- installable PWA shell
+- responsive mobile-first UI
+- Supabase Auth + PostgreSQL + RLS
+- Netlify-ready deployment
 
-- complete Vite + React + TypeScript repository
-- Supabase email/password sessions and protected routes
-- two-person couple workspace with profile names and live totals
-- fully shared date-idea CRUD
-- idea, planned, and completed states
-- planned dates, favourites, filters, and confirmation states
-- categorized saved-place CRUD with free Google Maps links
-- inbox notes and live/app-opening surprise popups
-- realtime post-it delivery, seen/dismissed states, and sent/received history
-- recipient-only note-state permissions protected by Row Level Security
-- initial database schema with Row Level Security
-- installable PWA manifest, app icons, offline shell, and Netlify release configuration
-- private prize and punishment wheels with secure bet settlement
-- hidden-answer bets with server-protected prediction reveal
-- per-device Web Push subscriptions, date reminders, and bet notifications
+## Stack
 
-See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the complete build plan.
-
-## Requirements
-
-- A current Node.js release supported by Vite
-- npm
-- A free Supabase account
-- A free Netlify account for deployment later
+- React 19
+- TypeScript
+- Vite
+- Supabase
+- Google Maps JavaScript API + Places API
+- Netlify
 
 ## Local setup
 
-### 1. Install dependencies
-
-```bash
-npm install
-```
-
-### 2. Create a Supabase project
-
-Create one free Supabase project. In its SQL Editor, run these migrations in order:
-
-```text
-supabase/migrations/0001_initial_schema.sql
-supabase/migrations/0002_profile_names.sql
-supabase/migrations/0003_notes_delivery.sql
-supabase/migrations/0004_notes_delivery_direct_access.sql
-supabase/migrations/0005_realtime_surprise_notes.sql
-supabase/migrations/0006_bets_foundation.sql
-supabase/migrations/0008_bet_settlement_game.sql
-supabase/migrations/0009_push_notifications.sql
-supabase/migrations/0010_hidden_answer_bets.sql
-```
-
-### 3. Create the two users
-
-In Supabase Authentication, create or invite the two accounts that will use the app. Disable public signup after both users exist.
-
-The database trigger creates a matching `profiles` row for each new Auth user.
-
-### 4. Link both users to one couple
-
-Get the two user IDs:
-
-```sql
-select id, email
-from auth.users
-order by created_at;
-```
-
-Replace the placeholders and run:
-
-```sql
-with new_couple as (
-  insert into public.couples (name, created_by)
-  values ('Us', 'FIRST_USER_UUID')
-  returning id
-)
-insert into public.couple_members (couple_id, user_id, role)
-select id, 'FIRST_USER_UUID', 'owner' from new_couple
-union all
-select id, 'SECOND_USER_UUID', 'partner' from new_couple;
-```
-
-### 5. Configure local environment values
-
-Copy `.env.example` to `.env.local`:
-
-```bash
-cp .env.example .env.local
-```
-
-On Windows PowerShell:
-
 ```powershell
-Copy-Item .env.example .env.local
+npm install
+Copy-Item env.example .env.local
+npm run dev
 ```
 
-Fill in the browser-safe values from the Supabase project's Connect panel:
+Fill `.env.local` with browser-safe values:
 
 ```env
 VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
-VITE_VAPID_PUBLIC_KEY=YOUR_URL_SAFE_VAPID_PUBLIC_KEY
+VITE_GOOGLE_MAPS_API_KEY=YOUR_BROWSER_RESTRICTED_GOOGLE_MAPS_API_KEY
+VITE_GOOGLE_MAPS_MAP_ID=YOUR_GOOGLE_MAPS_MAP_ID
 ```
 
-Never expose a Supabase service-role key in this project.
+Never expose the Supabase service-role key in this frontend.
 
-### 6. Run the app
+## Database
 
-```bash
-npm run dev
+Plan Buddy uses versioned migrations under:
+
+```text
+supabase/migrations/
 ```
 
-## Verification
+The active tenancy model is:
 
-```bash
+```text
+auth.users
+   ↓
+profiles
+   ↓
+space_members
+   ↓
+spaces
+   ├── activities
+   ├── places
+   └── recipes
+```
+
+A user may belong to multiple spaces. RLS grants access only when the authenticated user has a matching `space_members` row.
+
+## Validation
+
+Run the full gate before every checkpoint:
+
+```powershell
 npm run typecheck
 npm run lint
 npm run build
@@ -131,30 +89,38 @@ npm run build
 src/
   app/              route definitions
   components/
-    auth/            route protection
-    layout/          shared authenticated layout
-    date-ideas/      date-idea cards, filters, forms, and dialogs
-    places/          saved-place cards, filters, forms, and dialogs
-    notes/           note history, composer, and post-it reveal
-    ui/              reusable visual components
-    pwa/             installation and connectivity components
-    notifications/   Web Push permission and preference controls
-  contexts/          global state providers
-  hooks/             typed context hooks
-  lib/               external clients and configuration
-  pwa/               production service-worker registration
-  pages/             route-level screens
-  services/          Supabase feature queries and mutations
-  types/             shared database and feature types
-  styles/            tokens and separated style concerns
+    activities/
+    auth/
+    layout/
+    places/
+    pwa/
+    space/
+    ui/
+  contexts/
+  hooks/
+  lib/
+  pages/
+  pwa/
+  services/
+  styles/
+  types/
+
 supabase/
-  migrations/        database schema and security policies
-  functions/         server-only Web Push delivery worker
-  setup/             manual cron configuration templates
+  migrations/
+
 docs/
-  ROADMAP.md          phased implementation plan
+  ARCHITECTURE.md
+  DEPLOYMENT.md
+  GOOGLE_MAPS_FILTERED_PLACES.md
 ```
 
-## Production deployment
+## Product routes
 
-Phase 6 includes the manifest, icons, service worker, offline messaging, and Netlify cache rules required for the installable release. Follow [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) to deploy on Netlify Free and add the app to both iPhone Home Screens.
+```text
+/             Home
+/activities   Activities
+/places       Places
+/recipes      Recipes
+/settings     Spaces and settings
+/login        Sign in / registration
+```

@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { useInstallPrompt } from '../../hooks/useInstallPrompt';
+import { BrandMark } from '../ui/BrandMark';
 
-/**
- * Gives iPhone users the exact Safari installation steps and uses the native
- * browser prompt on platforms that expose it.
- */
 export function InstallAppCard() {
-  const { canPromptInstall, isInstalled, isIos, requestInstall } = useInstallPrompt();
+  const { canPromptInstall, isInstalled, isIos, requestInstall } =
+    useInstallPrompt();
   const [isDismissed, setIsDismissed] = useState(false);
 
   if (isInstalled || isDismissed) return null;
@@ -27,25 +25,32 @@ export function InstallAppCard() {
       </button>
 
       <span className="install-app-card__icon" aria-hidden="true">
-        ♥
+        <BrandMark size={42} />
       </span>
 
       <div>
-        <p className="section-heading__eyebrow">Keep it close</p>
-        <h2 id="install-app-title">Add Together to your Home Screen</h2>
+        <p className="section-heading__eyebrow">Install the app</p>
+        <h2 id="install-app-title">Keep Plan Buddy on your Home Screen</h2>
 
         {canPromptInstall ? (
           <>
-            <p>Install the private app for a full-screen, app-like experience.</p>
-            <button className="secondary-button" type="button" onClick={() => void handleInstall()}>
-              Install Together
+            <p>Install Plan Buddy for a full-screen, app-like experience.</p>
+            <button
+              className="secondary-button"
+              type="button"
+              onClick={() => void handleInstall()}
+            >
+              Install Plan Buddy
             </button>
           </>
         ) : isIos ? (
           <ol className="install-app-card__steps">
             <li>Open this page in Safari.</li>
             <li>Tap the Share button.</li>
-            <li>Choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+            <li>
+              Choose <strong>Add to Home Screen</strong>, then tap{' '}
+              <strong>Add</strong>.
+            </li>
           </ol>
         ) : (
           <p>

@@ -1,6 +1,7 @@
 import type { FormEvent } from 'react';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { BrandMark } from '../../components/ui/BrandMark';
 import { useAuth } from '../../hooks/useAuth';
 
 interface LoginLocationState {
@@ -12,12 +13,7 @@ type AuthMode = 'sign-in' | 'register';
 export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const {
-    signIn,
-    signUp,
-    authError,
-    clearAuthError,
-  } = useAuth();
+  const { signIn, signUp, authError, clearAuthError } = useAuth();
 
   const [mode, setMode] = useState<AuthMode>('sign-in');
   const [firstName, setFirstName] = useState('');
@@ -27,9 +23,7 @@ export function LoginPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(
-    null,
-  );
+  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
 
   const locationState = location.state as LoginLocationState | null;
   const destination = locationState?.from ?? '/';
@@ -93,15 +87,15 @@ export function LoginPage() {
     return (
       <main className="auth-page">
         <section className="auth-card" aria-labelledby="confirmation-title">
-          <div className="auth-card__mark" aria-hidden="true">
-            <span>PB</span>
+          <div className="auth-card__brand" aria-hidden="true">
+            <BrandMark size={52} />
           </div>
 
           <p className="auth-card__eyebrow">Account created</p>
           <h1 id="confirmation-title">Check your email</h1>
           <p className="auth-card__intro">
             We sent a confirmation link to <strong>{confirmationEmail}</strong>.
-            Open that email to verify your account, then come back and sign in.
+            Verify your account, then come back and sign in.
           </p>
 
           <button
@@ -117,7 +111,7 @@ export function LoginPage() {
           </button>
 
           <p className="auth-card__privacy">
-            If the email does not arrive right away, check your spam or junk folder.
+            If it does not arrive right away, check your spam or junk folder.
           </p>
         </section>
       </main>
@@ -127,8 +121,8 @@ export function LoginPage() {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="login-title">
-        <div className="auth-card__mark" aria-hidden="true">
-          <span>PB</span>
+        <div className="auth-card__brand" aria-hidden="true">
+          <BrandMark size={52} />
         </div>
 
         <p className="auth-card__eyebrow">Plan Buddy</p>
@@ -138,11 +132,14 @@ export function LoginPage() {
 
         <p className="auth-card__intro">
           {mode === 'sign-in'
-            ? 'Sign in to open your spaces, activities, places, and recipes.'
-            : 'Create an account, then start your own space or join one shared with you.'}
+            ? 'Open your spaces, activities, places, and recipes.'
+            : 'Create an account, start a space, or join one shared with you.'}
         </p>
 
-        <div className="segmented-control" aria-label="Authentication mode">
+        <div
+          className="segmented-control auth-mode-toggle"
+          aria-label="Authentication mode"
+        >
           <button
             className={mode === 'sign-in' ? 'is-active' : ''}
             type="button"
@@ -211,9 +208,7 @@ export function LoginPage() {
             <input
               type="password"
               name="password"
-              autoComplete={
-                mode === 'register' ? 'new-password' : 'current-password'
-              }
+              autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               minLength={8}

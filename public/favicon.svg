@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Together heart">
-  <rect width="64" height="64" rx="18" fill="#8d3f5b"/>
-  <path d="M32 48S14 38 14 24.5C14 17.6 19.1 13 25.2 13c3.2 0 5.7 1.4 6.8 3.8C33.1 14.4 35.6 13 38.8 13 44.9 13 50 17.6 50 24.5 50 38 32 48 32 48Z" fill="#fffdfa"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#2f6258"/>
+  <path d="M18 44c0-13 7-22 20-22h7" fill="none" stroke="#f7f5ed" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="18" cy="44" r="5" fill="#f7f5ed"/>
+  <circle cx="45" cy="22" r="6" fill="#e0ad56"/>
 </svg>
