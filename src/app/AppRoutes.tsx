@@ -13,6 +13,12 @@ const DashboardPage = lazy(() =>
   })),
 );
 
+const ActivitiesPage = lazy(() =>
+  import('../pages/ActivitiesPage').then((module) => ({
+    default: module.ActivitiesPage,
+  })),
+);
+
 const PlacesPage = lazy(() =>
   import('../pages/PlacesPage').then((module) => ({
     default: module.PlacesPage,
@@ -101,6 +107,15 @@ export function AppRoutes() {
               element={
                 <LazyRoute>
                   <DashboardPage />
+                </LazyRoute>
+              }
+            />
+
+            <Route
+              path="activities"
+              element={
+                <LazyRoute>
+                  <ActivitiesPage />
                 </LazyRoute>
               }
             />

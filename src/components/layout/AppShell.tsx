@@ -7,6 +7,7 @@ import { TopBar } from './TopBar';
 
 const pageTitles: Record<string, string> = {
   '/': 'Plan Buddy',
+  '/activities': 'Activities',
   '/places': 'Saved places',
   '/recipes': 'Recipes',
   '/settings': 'Settings',

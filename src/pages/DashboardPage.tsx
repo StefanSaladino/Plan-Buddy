@@ -5,6 +5,12 @@ import { useSpace } from '../hooks/useSpace';
 
 const quickActions = [
   {
+    to: '/activities',
+    icon: 'ideas' as const,
+    label: 'Add an activity',
+    detail: 'Save something to do now, plan later, or mark complete.',
+  },
+  {
     to: '/places',
     icon: 'places' as const,
     label: 'Save a place',
@@ -39,8 +45,8 @@ export function DashboardPage() {
         <p className="hero-card__eyebrow">Hi {firstName}</p>
         <h2>{activeSpace.name} is ready.</h2>
         <p>
-          Keep useful ideas, places, recipes, and future plans organized in one
-          shared space.
+          Keep activities, places, recipes, and future plans organized in one
+          space.
         </p>
       </section>
 
