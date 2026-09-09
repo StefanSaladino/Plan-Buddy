@@ -1,8 +1,13 @@
 import type { FormEvent } from 'react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { BrandMark } from '../../components/ui/BrandMark';
 import { useAuth } from '../../hooks/useAuth';
+import {
+  normalizeInternalReturnPath,
+  readAuthReturnPath,
+  storeAuthReturnPath,
+} from '../../lib/authReturn';
 
 interface LoginLocationState {
   from?: string;
@@ -15,7 +20,24 @@ export function LoginPage() {
   const location = useLocation();
   const { signIn, signUp, authError, clearAuthError } = useAuth();
 
-  const [mode, setMode] = useState<AuthMode>('sign-in');
+  const query = useMemo(
+    () => new URLSearchParams(location.search),
+    [location.search],
+  );
+
+  const queryReturn = normalizeInternalReturnPath(query.get('returnTo'));
+  const locationState = location.state as LoginLocationState | null;
+  const stateReturn = normalizeInternalReturnPath(locationState?.from);
+  const destination = queryReturn ?? stateReturn ?? readAuthReturnPath() ?? '/';
+
+  const initialMode: AuthMode =
+    query.get('mode') === 'register' ? 'register' : 'sign-in';
+
+  if (destination !== '/') {
+    storeAuthReturnPath(destination);
+  }
+
+  const [mode, setMode] = useState<AuthMode>(initialMode);
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -23,10 +45,9 @@ export function LoginPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
-
-  const locationState = location.state as LoginLocationState | null;
-  const destination = locationState?.from ?? '/';
+  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(
+    null,
+  );
 
   function changeMode(nextMode: AuthMode) {
     setMode(nextMode);
@@ -95,7 +116,8 @@ export function LoginPage() {
           <h1 id="confirmation-title">Check your email</h1>
           <p className="auth-card__intro">
             We sent a confirmation link to <strong>{confirmationEmail}</strong>.
-            Verify your account, then come back and sign in.
+            Verify your account, then sign in. Plan Buddy will continue your
+            pending invite automatically.
           </p>
 
           <button

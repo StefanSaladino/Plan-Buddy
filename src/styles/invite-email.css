@@ -1,0 +1,35 @@
+/* =========================================================
+   INVITE EMAIL DELIVERY
+========================================================= */
+
+.form-message--success {
+  background: #e7efe9;
+  color: #3f614c;
+}
+
+.form-message--warning {
+  background: #fbf4e5;
+  color: #7c5a1e;
+}
+
+.invite-code-block {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.invite-code-block > span {
+  color: var(--color-muted);
+  font-size: 0.74rem;
+  font-weight: 720;
+}
+
+.invite-code-block code {
+  display: block;
+  padding: 0.7rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--color-ink);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

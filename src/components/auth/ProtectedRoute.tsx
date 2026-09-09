@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import { readAuthReturnPath } from '../../lib/authReturn';
 
 export function ProtectedRoute() {
   const { loading, user } = useAuth();
@@ -18,6 +19,12 @@ export function ProtectedRoute() {
 
   if (!user) {
     return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
+
+  const pendingReturn = readAuthReturnPath();
+
+  if (pendingReturn && pendingReturn !== location.pathname) {
+    return <Navigate to={pendingReturn} replace />;
   }
 
   return <Outlet />;

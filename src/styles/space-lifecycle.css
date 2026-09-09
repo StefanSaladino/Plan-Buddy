@@ -1,0 +1,139 @@
+/* =========================================================
+   ZERO-SPACE + FLEXIBLE SPACE LIFECYCLE
+========================================================= */
+
+.zero-space-page {
+  min-height: 100vh;
+  padding:
+    calc(1.25rem + env(safe-area-inset-top))
+    1rem
+    calc(1.25rem + env(safe-area-inset-bottom));
+  background:
+    linear-gradient(rgba(47, 98, 88, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 98, 88, 0.03) 1px, transparent 1px),
+    var(--color-canvas);
+  background-size: 2rem 2rem;
+}
+
+.zero-space-shell {
+  width: min(100%, 64rem);
+  margin: 0 auto;
+}
+
+.zero-space-header {
+  display: grid;
+  gap: 1rem;
+  max-width: 43rem;
+  padding: 1rem 0 1.6rem;
+}
+
+.zero-space-header > svg {
+  color: var(--color-accent);
+}
+
+.zero-space-header h1 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(2.25rem, 9vw, 4rem);
+  line-height: 0.98;
+}
+
+.zero-space-header p:not(.section-heading__eyebrow),
+.zero-space-option-card p,
+.zero-space-footer p {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.zero-space-options {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.zero-space-option-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: start;
+  gap: 1.15rem;
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.zero-space-option-card__icon {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.85rem;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+}
+
+.zero-space-option-card h2 {
+  margin-bottom: 0.45rem;
+  font-size: 1.6rem;
+}
+
+.zero-space-option-card p {
+  margin-bottom: 0;
+}
+
+.join-space-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.zero-space-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.35rem 0 0;
+}
+
+.zero-space-footer p {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.ownership-transfer-zone {
+  border-color: rgba(155, 61, 70, 0.2);
+}
+
+.ownership-transfer-field {
+  max-width: 22rem;
+  margin-top: 1rem;
+}
+
+.ownership-transfer-field select {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.76rem 0.88rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--color-ink);
+}
+
+@media (min-width: 44rem) {
+  .zero-space-page {
+    padding-inline: 1.5rem;
+  }
+
+  .zero-space-header {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+
+  .zero-space-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zero-space-option-card {
+    padding: 1.5rem;
+  }
+}

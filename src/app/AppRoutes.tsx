@@ -27,6 +27,12 @@ const PlacesPage = lazy(() =>
 
 const RecipesPage = lazy(() => import('../pages/RecipesPage'));
 
+const InvitePage = lazy(() =>
+  import('../pages/InvitePage').then((module) => ({
+    default: module.InvitePage,
+  })),
+);
+
 const LoginPage = lazy(() =>
   import('../pages/auth/LoginPage').then((module) => ({
     default: module.LoginPage,
@@ -88,6 +94,15 @@ function LazyRoute({ children, fullPage = false }: LazyRouteProps) {
 export function AppRoutes() {
   return (
     <Routes>
+      <Route
+        path="/invite/:token"
+        element={
+          <LazyRoute fullPage>
+            <InvitePage />
+          </LazyRoute>
+        }
+      />
+
       <Route element={<PublicOnlyRoute />}>
         <Route
           path="/login"
