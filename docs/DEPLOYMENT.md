@@ -21,6 +21,7 @@ VITE_SUPABASE_URL
 VITE_SUPABASE_PUBLISHABLE_KEY
 VITE_GOOGLE_MAPS_API_KEY
 VITE_GOOGLE_MAPS_MAP_ID
+VITE_PUBLIC_APP_URL  # optional canonical origin
 ```
 
 ## Supabase Auth
@@ -31,7 +32,7 @@ Keep email confirmation enabled unless the product intentionally changes that po
 
 ## Google Maps
 
-The browser key is shared with the existing Google Cloud project.
+Use a browser-restricted key in the authorized Google Cloud project.
 
 For the Plan Buddy production hostname, add both forms to the key's website restrictions:
 
@@ -40,7 +41,7 @@ https://YOUR-SITE.netlify.app
 https://YOUR-SITE.netlify.app/*
 ```
 
-Keep the existing Together origin and local development origins if they are still in use.
+Allow only intended application and development origins. Preserve other approved restrictions if the key is shared.
 
 Required APIs:
 
@@ -48,24 +49,10 @@ Required APIs:
 - Places API
 - Places API (New)
 
+## Database and email delivery
+
+Compare the target migration history with the versioned migrations. Never replay applied migrations or run db push against production incidentally. Configure [invitation delivery](INVITE-DELIVERY.md) independently of browser variables.
+
 ## Release gate
 
-```powershell
-npm run typecheck
-npm run lint
-npm run build
-```
-
-Then test:
-
-- registration
-- sign in/out
-- first-space onboarding
-- space switching
-- Activities CRUD
-- Places CRUD
-- filtered Google map
-- current location permission
-- Recipes CRUD
-- install prompt / Add to Home Screen
-- iPhone safe-area layout
+Run [validation](VALIDATION.md) and promote only the reviewed revision.

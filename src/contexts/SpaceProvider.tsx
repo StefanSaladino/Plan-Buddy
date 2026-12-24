@@ -46,6 +46,7 @@ export function SpaceProvider({ children }: SpaceProviderProps) {
     readStoredSpaceId,
   );
 
+  // Ignore stale workspace responses after identity or selection changes.
   const requestCounter = useRef(0);
   const workspaceRef = useRef<SpaceWorkspace | null>(null);
   const loadedUserIdRef = useRef<string | null>(null);

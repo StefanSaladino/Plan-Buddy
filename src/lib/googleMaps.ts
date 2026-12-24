@@ -1,8 +1,8 @@
 /**
  * Minimal runtime types for the Google Maps JavaScript API.
  *
- * Together deliberately avoids adding @googlemaps/js-api-loader or the large
- * Google Maps TypeScript declaration package for this one lazy feature.
+ * Keep the lazy map integration independent of a full loader or declaration package;
+ * these types cover only the runtime APIs used by the feature.
  */
 export type GoogleLatLngLiteral = {
   lat: number;

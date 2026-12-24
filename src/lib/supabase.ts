@@ -11,6 +11,6 @@ if (!supabaseUrl || !supabasePublishableKey) {
 
 /**
  * One shared Supabase browser client for authentication and data access.
- * The publishable key is safe to expose; database access is enforced by RLS.
+ * The public key identifies the project; RLS and RPC checks enforce record access.
  */
 export const supabase = createClient(supabaseUrl, supabasePublishableKey);

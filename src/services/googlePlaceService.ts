@@ -87,8 +87,7 @@ function cachePlaceId(place: Place, googlePlaceId: string): void {
   try {
     window.localStorage.setItem(getCacheKey(place.id), JSON.stringify(cachedValue));
   } catch {
-    // Local storage can be unavailable in private/restricted browsing modes.
-    // Mapping still works; it simply resolves again next time.
+    // The cache is optional: restricted storage falls back to a fresh Places lookup.
   }
 }
 
