@@ -19,7 +19,7 @@
   z-index: 1;
 }
 
-/* Extra protection for forms/controls inside hero cards such as "Create another space". */
+/* Preserve pointer access to controls above the decorative layer. */
 .hero-card form,
 .hero-card input,
 .hero-card select,

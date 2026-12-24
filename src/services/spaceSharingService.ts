@@ -94,6 +94,7 @@ export interface SpaceInviteEmailResult {
   inviteCode: string;
 }
 
+// Email delivery is separate from creating the invite; failure leaves the code usable.
 export async function sendSpaceInviteEmail(
   inviteId: string,
 ): Promise<SpaceInviteEmailResult> {

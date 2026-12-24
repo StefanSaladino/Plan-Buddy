@@ -1,126 +1,48 @@
 # Plan Buddy
 
-Plan Buddy is a mobile-first React PWA for organizing activities, saved places, recipes, and shared plans inside flexible spaces.
+A mobile-first, installable React application for activities, saved places and recipes in personal or shared spaces.
 
-A user can register, create one or more spaces, use a space alone, and later share a space with other people. Supabase Row Level Security keeps every space isolated.
+## Architecture at a glance
 
-## Current product
-
-- email/password registration and sign-in
-- optional Supabase email confirmation
-- one-user and multi-user-ready spaces
-- multiple spaces per user
-- activities with Saved / Planned / Done states
-- activity categories, favourites, locations, websites, details, and planned dates
-- saved places with filters, favourites, visited state, website links, and Google Maps
-- lazy-loaded filtered Google Maps view
-- saved recipes
-- installable PWA shell
-- responsive mobile-first UI
-- Supabase Auth + PostgreSQL + RLS
-- Netlify-ready deployment
-
-## Stack
-
-- React 19
-- TypeScript
-- Vite
-- Supabase
-- Google Maps JavaScript API + Places API
-- Netlify
+- Accounts can belong to zero, one or multiple spaces. PostgreSQL Row Level Security (RLS) enforces membership-scoped data access.
+- Database RPCs own membership changes and ownership transfer.
+- Expiring, email-bound invitations support link/code sharing and server-side mail delivery.
+- The optional map resolves filtered results on demand; user location is opt-in and not persisted.
+- The PWA caches static shell resources, not authenticated API responses.
 
 ## Local setup
 
-```powershell
-npm install
-Copy-Item env.example .env.local
+React 19, TypeScript, Vite, React Router, Supabase, Google Maps and Netlify. Use Node.js 22.12+ and npm.
+
+```sh
+npm ci
+cp env.example .env.local
 npm run dev
 ```
 
-Fill `.env.local` with browser-safe values:
-
-```env
-VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
-VITE_GOOGLE_MAPS_API_KEY=YOUR_BROWSER_RESTRICTED_GOOGLE_MAPS_API_KEY
-VITE_GOOGLE_MAPS_MAP_ID=YOUR_GOOGLE_MAPS_MAP_ID
-```
-
-Never expose the Supabase service-role key in this frontend.
-
-## Database
-
-Plan Buddy uses versioned migrations under:
-
-```text
-supabase/migrations/
-```
-
-The active tenancy model is:
-
-```text
-auth.users
-   ↓
-profiles
-   ↓
-space_members
-   ↓
-spaces
-   ├── activities
-   ├── places
-   └── recipes
-```
-
-A user may belong to multiple spaces. RLS grants access only when the authenticated user has a matching `space_members` row.
+On PowerShell use `Copy-Item env.example .env.local`. Configure browser-safe values using [env.example](env.example). Never put service-role or mail-provider keys in frontend configuration. Authenticated flows require an isolated Supabase project with reconciled migration history.
 
 ## Validation
 
-Run the full gate before every checkpoint:
-
-```powershell
+```sh
 npm run typecheck
 npm run lint
 npm run build
 ```
 
-## Project structure
+These are the declared static/build gates; no automated unit or E2E script is currently declared. See [manual acceptance](docs/VALIDATION.md).
 
-```text
-src/
-  app/              route definitions
-  components/
-    activities/
-    auth/
-    layout/
-    places/
-    pwa/
-    space/
-    ui/
-  contexts/
-  hooks/
-  lib/
-  pages/
-  pwa/
-  services/
-  styles/
-  types/
+## Code navigation
 
-supabase/
-  migrations/
+| Path | Responsibility |
+| --- | --- |
+| [src/app/](src/app/) | Route composition and guards |
+| [src/contexts/](src/contexts/) | Identity and active-space state |
+| [src/pages/](src/pages/), [src/components/](src/components/) | Product UI |
+| [src/services/](src/services/) | Feature queries and RPC adapters |
+| [src/lib/](src/lib/) | Shared clients and configuration |
+| [public/service-worker.js](public/service-worker.js) | Static shell cache policy |
+| [supabase/migrations/](supabase/migrations/) | Schema and authorization |
+| [supabase/functions/](supabase/functions/) | Trusted invite delivery |
 
-docs/
-  ARCHITECTURE.md
-  DEPLOYMENT.md
-  GOOGLE_MAPS_FILTERED_PLACES.md
-```
-
-## Product routes
-
-```text
-/             Home
-/activities   Activities
-/places       Places
-/recipes      Recipes
-/settings     Spaces and settings
-/login        Sign in / registration
-```
+[Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)

@@ -967,7 +967,7 @@
 ========================================================= */
 
 /*
- * Match the proven new-bet form behaviour: bottom-aligned on phones, centred
+ * Keep the dialog bottom-aligned on phones, centred
  * on wider screens, and internally scrollable below the safe-area inset.
  */
 .place-form-backdrop {
